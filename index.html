@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام نقاط البيع</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quagga@0.12.1/dist/quagga.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>نظام نقاط البيع</h1>
+        <nav>
+            <button id="productTab">إدارة المنتجات</button>
+            <button id="cashierTab">الكاشير</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="productsSection">
+            <h2>إدارة المنتجات</h2>
+            <form id="productForm">
+                <input type="text" id="productName" placeholder="اسم المنتج" required>
+                <input type="number" id="productPrice" placeholder="السعر" step="0.01" required>
+                <button type="submit">إضافة منتج</button>
+            </form>
+            <div id="productsList"></div>
+        </section>
+
+        <section id="cashierSection" class="hidden">
+            <h2>الكاشير</h2>
+            <div id="scannerContainer">
+                <div id="scanner"></div>
+                <button id="startScan">بدء المسح</button>
+            </div>
+            <div id="cart">
+                <h3>السلة</h3>
+                <ul id="cartItems"></ul>
+                <p>المجموع: <span id="total">0.00</span> ريال</p>
+                <button id="printInvoice">طباعة الفاتورة</button>
+            </div>
+            <div id="invoice" class="hidden">
+                <h3>فاتورة</h3>
+                <ul id="invoiceItems"></ul>
+                <p>المجموع: <span id="invoiceTotal">0.00</span> ريال</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
